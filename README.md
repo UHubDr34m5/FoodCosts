@@ -1,1 +1,3 @@
 # FoodCosts
+
+Googleアカウント認証とFirebase Cloud Firestoreを使用し、同じアカウントでログインした端末間で食費明細を同期します。レシート画像のOCR処理はブラウザ内で完結します。
