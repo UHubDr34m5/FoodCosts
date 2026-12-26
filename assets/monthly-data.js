@@ -22,3 +22,33 @@ export function monthlyTrend(legacy, receipts, today = currentMonth()) {
   }
   return result;
 }
+
+// Remove each edited receipt's original contribution before adding its live values.
+export function adjustedLegacy(legacy, receipts) {
+  const result = {...legacy};
+  for (const {legacyOriginal: original} of receipts) {
+    if (!original || !result[original.month]) continue;
+    const {total, categories} = result[original.month];
+    const updated = {...categories};
+    for (const [key, value] of Object.entries(original.categories)) {
+      updated[key] = (updated[key] ?? 0) - value;
+    }
+    result[original.month] = {total:total-original.total, categories:updated};
+  }
+  return result;
+}
+
+export function revise(original, draft) {
+  const updated = {...draft, id:original.id, createdAt:original.createdAt};
+  if (original.includedInLegacy) {
+    const categories = {};
+    for (const row of original.items) {
+      categories[row.category] = (categories[row.category] ?? 0) + row.quantity * row.unitPriceExTax;
+    }
+    updated.legacyOriginal = {month:original.date.slice(0,7), total:original.total, categories};
+    updated.includedInLegacy = false;
+  } else if (original.legacyOriginal) {
+    updated.legacyOriginal = original.legacyOriginal;
+  }
+  return updated;
+}

@@ -31,7 +31,7 @@ const FIREBASE_CONFIG = {
 
 const DATA_KEY = "futari-food-budget-v1";
 const ACCOUNT_KEY = "futari-food-budget-account-v1";
-const APP_MODULE = "./assets/index-mHUPvJV9.js?v=20261020-1";
+const APP_MODULE = "./assets/index-mHUPvJV9.js?v=20261226-1";
 const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);

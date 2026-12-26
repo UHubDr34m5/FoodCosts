@@ -3,3 +3,29 @@
 
 /* Keep month labels readable as the history grows. */
 .trend-panel{min-width:0}.trend-bars{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(30px,1fr);overflow-x:auto;padding-bottom:8px}.trend-column>span{white-space:nowrap}
+
+button.receipt-row{width:100%;text-align:left;color:inherit;background:transparent}
+button.receipt-row:hover{background:#f2f7f4}
+.edit-receipt{display:block;margin:12px 0 0 auto}
+.estimate-note{color:#895019;font-size:13px;line-height:1.7}
+.review-main{container-type:inline-size}
+.receipt-form-grid label,.receipt-form-grid input,.item-editor input,.item-editor select,.draft-row input{min-width:0}
+.item-table span{overflow-wrap:anywhere}
+@container (max-width:690px){
+ .draft-header{display:none}
+ .draft-row{min-width:0;grid-template-columns:1fr 1.25fr auto 30px;gap:8px;padding:14px 0}
+ .item-editor{grid-column:1/-1;grid-template-columns:21px minmax(0,1fr)}
+ .item-editor select{grid-column:2}
+ .draft-row:before,.draft-row:after{font-size:11px;color:var(--muted);grid-row:2}
+ .draft-row:before{content:"個数";grid-column:1}
+ .draft-row:after{content:"税抜単価";grid-column:2}
+ .draft-row>.number-input,.draft-row>strong,.draft-row>button{grid-row:3}
+ .draft-row .number-input{padding:0 5px}
+}
+@media(max-width:600px){
+ .review-main .panel-heading{flex-wrap:wrap;gap:10px}
+ .review-layout{grid-template-columns:minmax(0,1fr)}
+ .receipt-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .review-layout input,.review-layout select{font-size:16px}
+ .review-summary .summary-actions button{padding-inline:6px}
+}
